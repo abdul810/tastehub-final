@@ -1,6 +1,6 @@
 # TasteHub: AI-Powered Smart Restaurant & Table Reservation System
 
-**Live Deployed Website:** Pending (PythonAnywhere deployment next)
+**Live Deployed Website:** https://tastehubapp.pythonanywhere.com
 
 A full-stack Django web application for restaurant table bookings, category-based food menu management, and role-based workflows.
 
@@ -15,7 +15,7 @@ A full-stack Django web application for restaurant table bookings, category-base
 ## Admin Login Credentials
 - **Admin URL:** `/admin/`
 - **Username:** `admin`
-- **Password:** `admin123`
+- **Password:** `TasteHub#2026`
 
 ## Project Setup & Commands to Run
 
