@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-lg-5 col-md-7 col-sm-12">
+<div class="card shadow-sm p-4">
+<h2 class="text-center font-weight-bold mb-3">Register</h2>
+<hr>
+
+{% if er %}
+<div class="alert alert-danger" role="alert">
+{{er}}
+</div>
+{% endif %}
+
+<form action="/register/" method="post">
+{% csrf_token %}
+<input class="form-control mb-3" type="text" placeholder="username" name="uname">
+<input class="form-control mb-3" type="text" placeholder="first name" name="fname">
+<input class="form-control mb-3" type="text" placeholder="last name" name="lname">
+<input class="form-control mb-3" type="email" placeholder="email" name="em">
+<select class="form-control mb-3" name="role">
+<option value="Customer">Customer</option>
+<option value="Manager">Manager</option>
+</select>
+<input class="form-control mb-3" type="password" placeholder="enter your password" name="psw1">
+<input class="form-control mb-3" type="password" placeholder="confirm your password" name="psw2">
+<input class="btn btn-primary btn-block" type="submit" value="Register">
+</form>
+</div>
+</div>
+</div>
+{% endblock %}

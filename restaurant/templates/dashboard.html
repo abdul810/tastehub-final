@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow-sm p-4 mb-4">
+<h1 class="font-weight-bold mb-2">Dashboard</h1>
+{% for p in pro %}
+{% if p.user == user %}
+<p class="mb-0">User: <strong>{{p.user.username}}</strong> | Role: <span class="badge badge-primary">{{p.role}}</span></p>
+{% endif %}
+{% endfor %}
+</div>
+
+<div class="card shadow-sm p-4 mb-4">
+<h3 class="font-weight-bold mb-3">All Bookings</h3>
+<div class="row">
+{% for b in bookings %}
+<div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+<div class="card h-100 border">
+<div class="card-header font-weight-bold bg-light">
+{{b.user.username}} - {{b.table}}
+</div>
+<ul class="list-group list-group-flush">
+<li class="list-group-item">Date: {{b.booking_date}}</li>
+<li class="list-group-item">Time: {{b.booking_time}}</li>
+<li class="list-group-item">Guests: {{b.guest_count}}</li>
+<li class="list-group-item">Status: <span class="badge badge-info">{{b.status}}</span></li>
+</ul>
+{% if user.is_superuser %}
+<div class="card-body">
+<a href="/update-status/{{b.id}}/" class="btn btn-info btn-sm">Update Status</a>
+</div>
+{% else %}
+{% for p in pro %}
+{% if p.user == user and p.role == 'Manager' %}
+<div class="card-body">
+<a href="/update-status/{{b.id}}/" class="btn btn-info btn-sm">Update Status</a>
+</div>
+{% endif %}
+{% endfor %}
+{% endif %}
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+
+<div class="card shadow-sm p-4">
+<h3 class="font-weight-bold mb-3">My Bookings</h3>
+<div class="row">
+{% for mb in my_bookings %}
+<div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+<div class="card h-100 border">
+<div class="card-header font-weight-bold bg-light">
+{{mb.table}}
+</div>
+<ul class="list-group list-group-flush">
+<li class="list-group-item">Date: {{mb.booking_date}}</li>
+<li class="list-group-item">Time: {{mb.booking_time}}</li>
+<li class="list-group-item">Guests: {{mb.guest_count}}</li>
+<li class="list-group-item">Status: <span class="badge badge-success">{{mb.status}}</span></li>
+</ul>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+{% endblock %}
